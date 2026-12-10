@@ -13,12 +13,31 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Salvador García Olmedo — FullStack & AI Developer" />
   <meta name="twitter:description" content="FullStack Developer especializado en IA y Big Data." />
+  <meta name="twitter:image" content="https://salva0lmedo.github.io/PortfolioSalvaGarciaOlmedo/fotoCV.png" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image:alt" content="Retrato de Salvador García Olmedo" />
+  <link rel="canonical" href="https://salva0lmedo.github.io/PortfolioSalvaGarciaOlmedo/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='%2300d9ff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#08090e" id="themeColor" />
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('sgo-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Salvador García Olmedo",
+   "jobTitle":"Desarrollador FullStack · IA y Big Data",
+   "url":"https://salva0lmedo.github.io/PortfolioSalvaGarciaOlmedo/",
+   "image":"https://salva0lmedo.github.io/PortfolioSalvaGarciaOlmedo/fotoCV.png",
+   "address":{"@type":"PostalAddress","addressLocality":"Estepa","addressRegion":"Sevilla","addressCountry":"ES"},
+   "worksFor":{"@type":"Organization","name":"AuroRA Intelligent Nutrition"},
+   "sameAs":["https://github.com/Salva0lmedo","https://www.linkedin.com/in/salvador-garcia-3937a9390/"],
+   "knowsAbout":["Angular","React","Node.js","FastAPI","Laravel","Django","Machine Learning","Big Data","LLMs"]}
+  </script>
 
   <!-- Syne (display) + Space Mono (code) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
   <style>
     /* ===== VARIABLES ===== */
@@ -30,7 +49,8 @@
       --border-h: rgba(0,217,255,0.3);
       --text:  #e8eaf0;
       --text2: #8b91a8;
-      --text3: #464e65;
+      --text3: #7d869e;
+      --blue:  #58a6ff;
       --cyan:   #00d9ff;
       --cyan-d: rgba(0,217,255,0.12);
       --violet: #9b7cff;
@@ -53,14 +73,19 @@
       --border-h: rgba(0,140,175,0.35);
       --text:  #0d0f17;
       --text2: #4a5068;
-      --text3: #8891a8;
-      --cyan:  #007aab;
+      --text3: #596178;
+      --cyan:  #00668f;
+      --amber: #8a5300;
+      --green: #146b3a;
+      --violet:#5a3cc4;
+      --blue:  #1a5fb4;
       --cyan-d: rgba(0,122,171,0.1);
     }
 
     /* ===== RESET ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; cursor: none; }
+    html { scroll-behavior: smooth; }
+    .has-cursor, .has-cursor :is(a,button,.cmd-item,.konami) { cursor: none; }
     body {
       font-family: var(--ff-b);
       background: var(--bg);
@@ -103,7 +128,7 @@
       background: var(--cyan);
       z-index: 10000;
       box-shadow: 0 0 8px var(--cyan);
-      transition: width 0.08s linear;
+      width: 100%; transform: scaleX(0); transform-origin: 0 0;
     }
 
     /* ===== CUSTOM CURSOR ===== */
@@ -111,18 +136,19 @@
       position: fixed; pointer-events: none; z-index: 9998;
       width: 6px; height: 6px;
       background: var(--cyan); border-radius: 50%;
-      transform: translate(-50%,-50%);
+      top: 0; left: 0;
     }
     .c-ring {
       position: fixed; pointer-events: none; z-index: 9997;
       width: 32px; height: 32px;
       border: 1.5px solid var(--cyan); border-radius: 50%;
-      transform: translate(-50%,-50%);
+      top: 0; left: 0;
       opacity: 0.6;
       transition: width .25s, height .25s, border-color .25s, opacity .25s;
     }
     .c-ring.hov { width: 50px; height: 50px; border-color: var(--amber); opacity: 0.9; }
-    @media (pointer:coarse) { .c-dot,.c-ring { display:none; } html { cursor:auto; } }
+    .c-dot,.c-ring { display:none; }
+    .has-cursor .c-dot,.has-cursor .c-ring { display:block; }
 
     /* ===== NAVBAR ===== */
     #navbar {
@@ -167,14 +193,14 @@
       background: none; border: 1px solid var(--border);
       color: var(--text2); padding: 5px 10px; border-radius: 8px;
       font-family: var(--ff-m); font-size: 0.7rem;
-      cursor: none; transition: all var(--t); white-space: nowrap;
+      cursor: pointer; transition: all var(--t); white-space: nowrap;
     }
     .nav-btn:hover { border-color: var(--cyan); color: var(--cyan); }
     .nav-btn.rec-btn { border-color: rgba(255,181,71,0.25); color: var(--amber); }
     .nav-btn.rec-btn:hover { background: rgba(255,181,71,0.08); }
     .nav-toggle {
       display: none; flex-direction: column; gap: 5px;
-      background: none; border: none; cursor: none; padding: 4px;
+      background: none; border: none; cursor: pointer; padding: 4px;
     }
     .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
     @media (max-width:768px) {
@@ -191,7 +217,7 @@
 
     /* ===== HERO ===== */
     #hero {
-      min-height: 100vh; display: flex; align-items: center;
+      min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
       position: relative; overflow: hidden; padding: 120px 0 80px;
     }
     .hero-mesh { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -261,14 +287,14 @@
     .btn-primary {
       padding: 13px 28px; background: var(--cyan); color: #08090e;
       font-family: var(--ff-d); font-weight: 700; font-size: 0.9rem;
-      border-radius: 10px; border: none; cursor: none;
+      border-radius: 10px; border: none; cursor: pointer;
       transition: all 0.25s ease;
     }
     .btn-primary:hover { background: #33e1ff; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,217,255,0.28); }
     .btn-outline {
       padding: 13px 28px; background: transparent; color: var(--text);
       font-family: var(--ff-d); font-weight: 600; font-size: 0.9rem;
-      border-radius: 10px; border: 1px solid var(--border); cursor: none;
+      border-radius: 10px; border: 1px solid var(--border); cursor: pointer;
       transition: all 0.25s ease;
     }
     .btn-outline:hover { border-color: var(--border-h); color: var(--cyan); transform: translateY(-2px); }
@@ -299,8 +325,8 @@
     .section-line { width: 40px; height: 2px; background: var(--cyan); margin-top: 16px; border-radius: 2px; }
 
     /* Reveal */
-    .reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity:1; transform:none; }
+    .js .reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+    .js .reveal.visible { opacity:1; transform:none; }
     .reveal-delay-1 { transition-delay:.1s; }
     .reveal-delay-2 { transition-delay:.2s; }
     .reveal-delay-3 { transition-delay:.3s; }
@@ -447,7 +473,7 @@
       border-radius:20px; align-self:flex-start;
     }
     .bc { background:rgba(0,217,255,0.08);   color:var(--cyan);   border:1px solid rgba(0,217,255,0.2); }
-    .bb { background:rgba(88,166,255,0.08);  color:#58a6ff;       border:1px solid rgba(88,166,255,0.2); }
+    .bb { background:rgba(88,166,255,0.08);  color:var(--blue);     border:1px solid rgba(88,166,255,0.2); }
     .bg { background:rgba(61,220,132,0.08);  color:var(--green);  border:1px solid rgba(61,220,132,0.2); }
 
     /* ===== PROJECTS ===== */
@@ -456,7 +482,7 @@
     .filter-btn {
       font-family:var(--ff-m); font-size:0.73rem; padding:6px 15px;
       border-radius:8px; border:1px solid var(--border);
-      background:transparent; color:var(--text2); cursor:none;
+      background:transparent; color:var(--text2); cursor:pointer;
       transition:all var(--t); letter-spacing:0.03em;
     }
     .filter-btn:hover,.filter-btn.active { border-color:var(--cyan); color:var(--cyan); background:rgba(0,217,255,0.06); }
@@ -469,7 +495,7 @@
       transition: border-color 0.3s, box-shadow 0.3s;
     }
     .project-featured::before {
-      content: 'FEATURED';
+      content: 'DESTACADO';
       position: absolute; top: 20px; right: 20px;
       font-family: var(--ff-m); font-size: 0.58rem; letter-spacing: 0.15em;
       color: var(--cyan); background: rgba(0,217,255,0.1);
@@ -533,7 +559,7 @@
     .tv { background:rgba(155,124,255,0.09);color:var(--violet); }
     .tg { background:rgba(61,220,132,0.08); color:var(--green); }
     .ta { background:rgba(255,181,71,0.09); color:var(--amber); }
-    .tb { background:rgba(88,166,255,0.08); color:#58a6ff; }
+    .tb { background:rgba(88,166,255,0.08); color:var(--blue); }
     @media(max-width:600px){ .project-featured{padding:22px;} .project-featured::before{display:none;} }
 
     /* ===== CONTACT ===== */
@@ -561,7 +587,7 @@
     .form-input,.form-textarea {
       background:var(--bg2); border:1px solid var(--border);
       border-radius:10px; padding:11px 13px;
-      color:var(--text); font-family:var(--ff-b); font-size:0.88rem;
+      color:var(--text); font-family:var(--ff-b); font-size:1rem;
       transition:border-color var(--t); outline:none;
     }
     .form-input:focus,.form-textarea:focus { border-color:var(--cyan); }
@@ -570,7 +596,7 @@
     .btn-submit {
       padding:13px; background:transparent; border:1px solid var(--border);
       border-radius:10px; color:var(--text); font-family:var(--ff-d);
-      font-weight:600; font-size:0.88rem; cursor:none; transition:all var(--t);
+      font-weight:600; font-size:0.88rem; cursor:pointer; transition:all var(--t);
     }
     .btn-submit:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,217,255,0.05); }
     .form-note { font-family:var(--ff-m); font-size:0.68rem; color:var(--text3); text-align:center; }
@@ -584,7 +610,7 @@
     }
     .footer-brand { font-family:var(--ff-d); font-weight:700; font-size:0.88rem; color:var(--text); }
     .footer-copy  { font-family:var(--ff-m); font-size:0.68rem; color:var(--text3); }
-    .footer-copy .konami { color:var(--cyan); cursor:none; }
+    .footer-copy .konami { color:var(--cyan); cursor:pointer; }
 
     /* ===== COMMAND PALETTE ===== */
     #cmd-overlay {
@@ -610,7 +636,7 @@
     #cmd-results { max-height:300px; overflow-y:auto; padding:7px; }
     .cmd-item {
       display:flex; align-items:center; gap:13px; padding:9px 13px;
-      border-radius:9px; cursor:none; transition:background var(--t);
+      border-radius:9px; cursor:pointer; transition:background var(--t);
     }
     .cmd-item:hover,.cmd-item.sel { background:rgba(0,217,255,0.08); }
     .cmd-item-icon { font-size:0.95rem; width:22px; text-align:center; }
@@ -633,19 +659,71 @@
       backdrop-filter:blur(10px); letter-spacing:0.05em;
     }
     body.rec-mode .rec-banner { display:block; }
+    body.rec-mode .nav-links li:has(a[href="#skills"], a[href="#education"], a[href="#projects"]) { display:none; }
+    .rec-exit { background:none; border:0; color:inherit; font:inherit; text-decoration:underline; cursor:pointer; }
+
+    /* ===== HERO 3D CUBE ===== */
+    .hero-3d {
+      position:absolute; right:8%; top:50%; width:180px; height:180px;
+      margin-top:-90px; perspective:900px; z-index:0; pointer-events:none;
+    }
+    .cube {
+      width:100%; height:100%; position:relative; transform-style:preserve-3d;
+      animation:cubeSpin 22s linear infinite;
+    }
+    .cube-face {
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      font-family:var(--ff-m); font-size:.85rem; color:var(--cyan); letter-spacing:.06em;
+      border:1px solid var(--border-h); border-radius:14px;
+      background:linear-gradient(135deg, var(--cyan-d), rgba(155,124,255,0.08));
+      backdrop-filter:blur(2px);
+    }
+    .cube-face:nth-child(1){ transform:rotateY(0deg)   translateZ(90px); }
+    .cube-face:nth-child(2){ transform:rotateY(90deg)  translateZ(90px); }
+    .cube-face:nth-child(3){ transform:rotateY(180deg) translateZ(90px); }
+    .cube-face:nth-child(4){ transform:rotateY(-90deg) translateZ(90px); }
+    .cube-face:nth-child(5){ transform:rotateX(90deg)  translateZ(90px); }
+    .cube-face:nth-child(6){ transform:rotateX(-90deg) translateZ(90px); }
+    @keyframes cubeSpin { from { transform:rotateX(-18deg) rotateY(0); } to { transform:rotateX(-18deg) rotateY(360deg); } }
+    @media (max-width:1024px){ .hero-3d { display:none; } }
+
+    /* ===== A11Y / ENHANCEMENTS ===== */
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
+    .form-input:focus-visible,.form-textarea:focus-visible { outline:2px solid var(--cyan); outline-offset:1px; }
+    .skip-link {
+      position:fixed; left:16px; top:-80px; z-index:10002;
+      background:var(--cyan); color:#08090e; padding:10px 16px; border-radius:8px;
+      font-family:var(--ff-m); font-size:.8rem;
+    }
+    .skip-link:focus { top:16px; }
+    .hp { position:absolute; left:-9999px; }
+    [data-theme="light"] .btn-primary { color:#fff; }
+    [data-theme="light"] .skip-link { color:#fff; }
+    #navbar { padding-top:max(20px, env(safe-area-inset-top)); }
+    #navbar.scrolled { padding-top:max(12px, env(safe-area-inset-top)); }
+    .rec-banner { bottom:max(20px, env(safe-area-inset-bottom)); }
+    @media (pointer:coarse) { .nav-btn,.nav-toggle,.filter-btn,.project-link { min-height:44px; min-width:44px; } }
+    @media (max-width:360px) { .nav-logo { display:none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      html { scroll-behavior:auto; }
+      .hero-eyebrow,.hero-name,.hero-role-wrap,.hero-tagline,.hero-cta,.hero-meta { opacity:1; transform:none; }
+    }
   </style>
 </head>
 <body>
-  <div id="progress-bar"></div>
-  <div class="c-dot" id="cDot"></div>
-  <div class="c-ring" id="cRing"></div>
-  <div class="rec-banner">modo reclutador activo — <span style="text-decoration:underline;cursor:none" onclick="toggleRec()">ver completo</span></div>
+  <a href="#main" class="skip-link">Saltar al contenido</a>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <div class="c-dot" id="cDot" aria-hidden="true"></div>
+  <div class="c-ring" id="cRing" aria-hidden="true"></div>
+  <div class="rec-banner" role="status">modo reclutador activo — <button type="button" class="rec-exit" onclick="toggleRec()">ver completo</button></div>
 
   <!-- ===== NAVBAR ===== -->
-  <nav id="navbar" role="navigation" aria-label="Navegación principal">
+  <nav id="navbar" aria-label="Navegación principal">
     <div class="nav-inner">
       <div class="nav-logo">salva<span>@</span>dev:~$</div>
-      <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">sobre_mí</a></li>
         <li><a href="#skills">skills</a></li>
@@ -657,29 +735,38 @@
       <div class="nav-actions">
         <button class="nav-btn" id="themeBtn" aria-label="Cambiar tema"><span id="themeIcon">☀</span></button>
         <button class="nav-btn" id="cmdBtn" aria-label="Paleta de comandos" title="Ctrl+K"><kbd style="font-family:var(--ff-m);font-size:0.62rem">Ctrl K</kbd></button>
-        <button class="nav-btn rec-btn" onclick="toggleRec()" aria-label="Modo reclutador">recruiter</button>
+        <button class="nav-btn rec-btn" id="recBtn" onclick="toggleRec()" aria-label="Modo reclutador" aria-pressed="false">recruiter</button>
       </div>
     </div>
   </nav>
 
+  <main id="main">
   <!-- ===== HERO ===== -->
   <section id="hero">
-    <div class="hero-mesh">
+    <div class="hero-3d" aria-hidden="true">
+      <div class="cube">
+        <div class="cube-face">React</div><div class="cube-face">FastAPI</div>
+        <div class="cube-face">PyTorch</div><div class="cube-face">Angular</div>
+        <div class="cube-face">Spark</div><div class="cube-face">LLMs</div>
+      </div>
+    </div>
+    <div class="hero-mesh" aria-hidden="true">
       <div class="mesh-blob mb1"></div>
       <div class="mesh-blob mb2"></div>
       <div class="mesh-blob mb3"></div>
     </div>
     <div class="container">
       <div class="hero-content">
-        <div class="hero-eyebrow">Disponible para trabajar</div>
+        <div class="hero-eyebrow">Abierto a nuevas oportunidades</div>
         <h1 class="hero-name">
           <span class="first">Salvador</span>
           <span class="last">García Olmedo</span>
         </h1>
         <div class="hero-role-wrap">
-          <span class="role-prefix">_</span>
-          <span id="typingText"></span>
-          <span class="cur-blink"></span>
+          <span class="role-prefix" aria-hidden="true">_</span>
+          <span id="typingText" aria-hidden="true">FullStack Developer</span>
+          <span class="cur-blink" aria-hidden="true"></span>
+          <span class="sr-only">FullStack Developer, AI &amp; Big Data Engineer</span>
         </div>
         <p class="hero-tagline">
           Construyo <strong>apps que piensan</strong>. Del endpoint al modelo de ML,
@@ -711,15 +798,15 @@
       <div class="about-grid">
         <div class="about-visual reveal">
           <div class="about-avatar-wrap">
-            <img class="about-avatar" src="fotoCV.png" alt="Salvador García Olmedo" />
+            <img class="about-avatar" src="fotoCV.png" alt="Retrato de Salvador García Olmedo" width="200" height="200" loading="lazy" decoding="async" />
           </div>
           <div class="about-stats">
             <div class="stat-card">
-              <div class="num" data-count="8" data-suffix="+">0</div>
+              <div class="num" data-count="8" data-suffix="+">8+</div>
               <div class="lbl">Tecnologías</div>
             </div>
             <div class="stat-card">
-              <div class="num" data-count="3">0</div>
+              <div class="num" data-count="3">3</div>
               <div class="lbl">Cloud Platforms</div>
             </div>
             <div class="stat-card">
@@ -838,16 +925,16 @@
               <div class="tl-role">Desarrollador FullStack</div>
               <span class="tl-badge">Jun 2026 – Actualidad</span>
             </div>
-            <div class="tl-company">Aurora Intelligent Nutrition</div>
+            <div class="tl-company">AuroRA Intelligent Nutrition</div>
             <div class="tl-period">Junio 2026 — Actualidad</div>
             <ul class="tl-bullets">
-              <li>Plataforma interna con 3 módulos (gestión documental, comparación de fichas técnicas con IA y procesamiento de facturas): SPA en Angular 19 (standalone, signals, lazy loading, PrimeNG) sobre 3 microservicios FastAPI con SQLAlchemy 2 asíncrono, MySQL y SQL Server (ODBC)</li>
-              <li>Autenticación JWT con control de acceso por permisos; integración de la API de Claude para extraer datos de PDF con salida estructurada (JSON Schema) y del ERP Sage 200 para contabilización automática de facturas</li>
-              <li>Workers IMAP para recepción de documentos por correo, tareas programadas con APScheduler y optimización de consultas e índices en tablas de alto volumen</li>
-              <li>Portal web B2B multiempresa en Angular 19 con i18n (ngx-translate) y backend PHP sobre SQL Server: pedidos, stock, facturación, albaranes e incidencias</li>
-              <li>Mantenimiento y evolución de aplicaciones PHP: control de producción (órdenes, turnos, OEE, informes Excel con PhpSpreadsheet) y formulación de producto (fórmulas, materias primas y costes sincronizados con el ERP)</li>
-              <li>API REST idempotente con API key que genera el documento de control de transporte (PDF con QR) según la Ley 9/2025; desarrollada en FastAPI y portada a PHP 8.2 por limitaciones del hosting</li>
-              <li>Despliegue y operación en Windows Server (NSSM, Apache) y ciclo completo: análisis de requisitos a mantenimiento en producción</li>
+              <li>Plataforma interna (gestión documental, comparación de fichas técnicas con IA, procesamiento de facturas): Angular 19 (standalone, signals, lazy loading, PrimeNG) + 3 microservicios FastAPI con SQLAlchemy 2 async sobre MySQL y SQL Server (ODBC)</li>
+              <li>JWT con permisos, API de Claude para extraer datos de PDF (JSON Schema) y Sage 200 para contabilizar facturas automáticamente</li>
+              <li>Workers IMAP, tareas con APScheduler y optimización de consultas e índices en tablas de alto volumen</li>
+              <li>Portal B2B multiempresa (Angular 19 + ngx-translate, PHP sobre SQL Server): pedidos, stock, facturación, albaranes e incidencias</li>
+              <li>Apps PHP: control de producción (órdenes, turnos, OEE, Excel con PhpSpreadsheet) y formulación de producto (fórmulas, materias primas y costes sincronizados con el ERP)</li>
+              <li>API REST idempotente con API key para el documento de control de transporte (PDF con QR, Ley 9/2025), de FastAPI a PHP 8.2 por el hosting</li>
+              <li>Despliegue en Windows Server (NSSM, Apache) y ciclo completo, de requisitos a producción</li>
             </ul>
             <div class="tl-tech">
               <span class="tt">Angular 19</span><span class="tt">FastAPI</span><span class="tt">SQLAlchemy</span>
@@ -950,15 +1037,15 @@
           <span class="project-tag tv">TypeScript</span>
         </div>
         <div class="feat-links">
-          <a href="https://github.com/Salva0lmedo/NexusFlow" target="_blank" rel="noopener" class="btn-primary" style="font-size:.82rem;padding:10px 20px">Ver en GitHub</a>
+          <a href="https://github.com/Salva0lmedo/NexusFlow" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:.82rem;padding:10px 20px">Ver en GitHub</a>
         </div>
       </div>
 
       <div class="projects-filter reveal">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="ai">IA</button>
-        <button class="filter-btn" data-filter="data">Big Data</button>
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-btn" data-filter="ai" aria-pressed="false">IA</button>
+        <button class="filter-btn" data-filter="data" aria-pressed="false">Big Data</button>
       </div>
 
       <div class="projects-grid">
@@ -967,7 +1054,7 @@
           <div class="project-top">
             <div class="project-icon pi-web">🏅</div>
             <div class="project-links">
-              <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener" class="project-link" aria-label="GitHub SportMeet">
+              <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub SportMeet">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
               </a>
             </div>
@@ -987,7 +1074,7 @@
           <div class="project-top">
             <div class="project-icon pi-ai">🗺️</div>
             <div class="project-links">
-              <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener" class="project-link" aria-label="GitHub A*">
+              <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub A*">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
               </a>
             </div>
@@ -1006,7 +1093,7 @@
           <div class="project-top">
             <div class="project-icon pi-ai">🎓</div>
             <div class="project-links">
-              <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener" class="project-link" aria-label="GitHub RL">
+              <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub RL">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
               </a>
             </div>
@@ -1025,7 +1112,7 @@
           <div class="project-top">
             <div class="project-icon pi-dat">🏨</div>
             <div class="project-links">
-              <a href="https://github.com/Salva0lmedo/LLM-Sector-Turistico" target="_blank" rel="noopener" class="project-link" aria-label="GitHub Hotel NLP">
+              <a href="https://github.com/Salva0lmedo/LLM-Sector-Turistico" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Hotel NLP">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
               </a>
             </div>
@@ -1063,26 +1150,27 @@
               <div class="cli cli-b"><svg viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
               <div><span class="contact-link-label">Email</span><span class="contact-link-value">salvagarciaolmedo@gmail.com</span></div>
             </a>
-            <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener" class="contact-link" aria-label="GitHub">
+            <a href="https://github.com/Salva0lmedo" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="GitHub">
               <div class="cli cli-v"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
               <div><span class="contact-link-label">GitHub</span><span class="contact-link-value">github.com/Salva0lmedo</span></div>
             </a>
-            <a href="https://www.linkedin.com/in/salvador-garcia-3937a9390/" target="_blank" rel="noopener" class="contact-link" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/salvador-garcia-3937a9390/" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="LinkedIn">
               <div class="cli cli-b"><svg viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
               <div><span class="contact-link-label">LinkedIn</span><span class="contact-link-value">salvador-garcia-3937a9390</span></div>
             </a>
           </div>
         </div>
         <div class="reveal reveal-delay-2">
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xaqkjwdw" method="POST">
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="fname">Nombre</label>
-                <input class="form-input" type="text" id="fname" name="name" placeholder="Tu nombre" required />
+                <input class="form-input" type="text" id="fname" name="name" placeholder="Tu nombre" autocomplete="name" required />
               </div>
               <div class="form-group">
                 <label class="form-label" for="femail">Email</label>
-                <input class="form-input" type="email" id="femail" name="email" placeholder="tu@email.com" required />
+                <input class="form-input" type="email" id="femail" name="email" placeholder="tu@email.com" autocomplete="email" required />
               </div>
             </div>
             <div class="form-group">
@@ -1094,12 +1182,13 @@
               <textarea class="form-textarea" id="fmessage" name="message" placeholder="Cuéntame tu idea o proyecto..." required></textarea>
             </div>
             <button type="submit" class="btn-submit" id="submitBtn">Enviar mensaje →</button>
-            <p class="form-note" id="formNote">Te responderé en menos de 24 horas</p>
+            <p class="form-note" id="formNote" role="status" aria-live="polite">Te responderé en menos de 24 horas</p>
           </form>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer>
@@ -1113,13 +1202,13 @@
   </footer>
 
   <!-- ===== COMMAND PALETTE ===== -->
-  <div id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+  <div id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Paleta de comandos" hidden>
     <div id="cmd-palette">
       <div id="cmd-input-wrap">
-        <span id="cmd-prompt">$</span>
-        <input id="cmd-input" type="text" placeholder="Escribe un comando..." autocomplete="off" spellcheck="false" />
+        <span id="cmd-prompt" aria-hidden="true">$</span>
+        <input id="cmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-results" aria-autocomplete="list" aria-label="Buscar comando" placeholder="Escribe un comando..." autocomplete="off" spellcheck="false" />
       </div>
-      <div id="cmd-results"></div>
+      <div id="cmd-results" role="listbox" aria-label="Comandos"></div>
       <div id="cmd-footer">
         <span><kbd>↑↓</kbd> navegar</span>
         <span><kbd>↵</kbd> ejecutar</span>
@@ -1131,46 +1220,72 @@
   <!-- ===== JS ===== -->
   <script>
     /* ===== SCROLL PROGRESS ===== */
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     const progressBar = document.getElementById('progress-bar');
     window.addEventListener('scroll', () => {
-      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
-      progressBar.style.width = pct + '%';
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     }, { passive: true });
 
     /* ===== CUSTOM CURSOR ===== */
-    const dot = document.getElementById('cDot');
-    const ring = document.getElementById('cRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-    });
-    (function animRing() {
-      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(animRing);
-    })();
-    document.querySelectorAll('a, button, .project-card, .sb, .stat-card, .edu-card').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('hov'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('hov'));
-    });
+    if (FINE && !RM) {
+      const root = document.documentElement;
+      const dot = document.getElementById('cDot');
+      const ring = document.getElementById('cRing');
+      let mx = 0, my = 0, rx = 0, ry = 0, raf = 0;
+      const loop = () => {
+        rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+        ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+        raf = (Math.abs(mx - rx) + Math.abs(my - ry) > 0.5) ? requestAnimationFrame(loop) : 0;
+      };
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        root.classList.add('has-cursor');
+        dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+        if (!raf) raf = requestAnimationFrame(loop);
+      }, { passive: true });
+      document.addEventListener('keydown', e => { if (e.key === 'Tab') root.classList.remove('has-cursor'); });
+      document.addEventListener('mouseover', e => {
+        ring.classList.toggle('hov', !!e.target.closest('a, button, .project-card, .sb, .stat-card, .edu-card'));
+      });
+    }
 
     /* ===== NAVBAR SCROLL + ACTIVE SECTION ===== */
     const navbar = document.getElementById('navbar');
     const sections = document.querySelectorAll('section[id]');
     const navAs = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 30);
-      let cur = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
-      navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-    }, { passive: true });
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30), { passive: true });
+    const secObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => secObs.observe(s));
 
     /* ===== MOBILE NAV ===== */
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
-    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open);
+      navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) navLinks.querySelector('a').focus();
+    }
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (!navLinks.classList.contains('open')) return;
+      if (e.key === 'Escape') { setMenu(false); navToggle.focus(); }
+      else if (e.key === 'Tab') {
+        const f = [navToggle, ...navLinks.querySelectorAll('a')];
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
 
     /* ===== TYPEWRITER ===== */
     const roles = ['FullStack Developer','AI & Big Data Engineer','React + Node.js Builder','ML → Production Connector'];
@@ -1182,7 +1297,7 @@
       else { te.textContent = cur.slice(0, --ci); if (ci === 0) { del = false; ri = (ri + 1) % roles.length; } }
       setTimeout(typeStep, del ? 40 : 72);
     }
-    typeStep();
+    if (!RM) { te.textContent = ''; typeStep(); }
 
     /* ===== SCROLL REVEAL ===== */
     const revObs = new IntersectionObserver(entries => {
@@ -1195,6 +1310,7 @@
       entries.forEach(e => {
         if (!e.isIntersecting) return;
         e.target.querySelectorAll('[data-count]').forEach(el => {
+          if (RM) return;
           const target = +el.dataset.count, suffix = el.dataset.suffix || '';
           let cur = 0;
           const step = target / 40;
@@ -1207,7 +1323,7 @@
     document.querySelectorAll('.about-stats').forEach(el => countObs.observe(el));
 
     /* ===== 3D TILT ===== */
-    document.querySelectorAll('.project-card, .project-featured').forEach(card => {
+    if (FINE && !RM) document.querySelectorAll('.project-card, .project-featured').forEach(card => {
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
@@ -1222,34 +1338,40 @@
     const projectCards = document.querySelectorAll('.project-card');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        filterBtns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
         const f = btn.dataset.filter;
-        projectCards.forEach(c => {
-          const show = f === 'all' || c.dataset.category === f;
-          c.style.opacity = show ? '1' : '0.15';
-          c.style.pointerEvents = show ? 'auto' : 'none';
-          c.style.transform = show ? '' : 'scale(0.96)';
-          c.style.transition = 'opacity .3s, transform .3s';
-        });
+        projectCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.category === f); });
       });
     });
 
     /* ===== THEME TOGGLE ===== */
     const themeBtn = document.getElementById('themeBtn');
     const themeIcon = document.getElementById('themeIcon');
-    const saved = localStorage.getItem('sgo-theme') || 'dark';
-    document.documentElement.dataset.theme = saved;
-    themeIcon.textContent = saved === 'dark' ? '☀' : '☾';
+    const metaTC = document.getElementById('themeColor');
+    function syncTheme(t) {
+      themeIcon.textContent = t === 'dark' ? '☀' : '☾';
+      themeBtn.setAttribute('aria-label', t === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro');
+      metaTC.content = t === 'dark' ? '#08090e' : '#f2f4f8';
+    }
+    syncTheme(document.documentElement.dataset.theme);
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('sgo-theme', next);
-      themeIcon.textContent = next === 'dark' ? '☀' : '☾';
+      const apply = () => { document.documentElement.dataset.theme = next; syncTheme(next); };
+      (document.startViewTransition && !RM) ? document.startViewTransition(apply) : apply();
+      try { localStorage.setItem('sgo-theme', next); } catch {}
     });
 
     /* ===== RECRUITER MODE ===== */
-    function toggleRec() { document.body.classList.toggle('rec-mode'); }
+    const recBtn = document.getElementById('recBtn');
+    function setRec(on) {
+      document.body.classList.toggle('rec-mode', on);
+      recBtn.setAttribute('aria-pressed', on);
+      const u = new URL(location.href);
+      on ? u.searchParams.set('recruiter', '1') : u.searchParams.delete('recruiter');
+      history.replaceState(null, '', u);
+    }
+    function toggleRec() { setRec(!document.body.classList.contains('rec-mode')); }
+    if (new URLSearchParams(location.search).get('recruiter') === '1') setRec(true);
 
     /* ===== COMMAND PALETTE ===== */
     const cmdOverlay = document.getElementById('cmd-overlay');
@@ -1264,8 +1386,8 @@
       { icon:'🚀', name:'projects',   desc:'Ir a Proyectos',  action: () => goTo('#projects') },
       { icon:'📬', name:'contact',    desc:'Ir a Contacto',   action: () => goTo('#contact') },
       { icon:'📧', name:'email',      desc:'Enviar email',    action: () => location.href = 'mailto:salvagarciaolmedo@gmail.com' },
-      { icon:'🐙', name:'github',     desc:'Abrir GitHub',    action: () => open('https://github.com/Salva0lmedo','_blank') },
-      { icon:'💼', name:'linkedin',   desc:'Abrir LinkedIn',  action: () => open('https://www.linkedin.com/in/salvador-garcia-3937a9390/','_blank') },
+      { icon:'🐙', name:'github',     desc:'Abrir GitHub',    action: () => open('https://github.com/Salva0lmedo','_blank','noopener') },
+      { icon:'💼', name:'linkedin',   desc:'Abrir LinkedIn',  action: () => open('https://www.linkedin.com/in/salvador-garcia-3937a9390/','_blank','noopener') },
       { icon:'🌙', name:'theme',      desc:'Cambiar tema',    action: () => themeBtn.click() },
       { icon:'👔', name:'recruiter',  desc:'Modo reclutador', action: () => toggleRec() },
     ];
@@ -1278,31 +1400,52 @@
       filtered = commands.filter(c => c.name.includes(q) || c.desc.toLowerCase().includes(q));
       selIdx = 0;
       cmdResults.innerHTML = filtered.map((c, i) =>
-        `<div class="cmd-item${i === 0 ? ' sel' : ''}" onclick="runCmd(${i})">
-          <span class="cmd-item-icon">${c.icon}</span>
+        `<div class="cmd-item${i === 0 ? ' sel' : ''}" role="option" id="cmd-opt-${i}" aria-selected="${i === 0}" data-i="${i}">
+          <span class="cmd-item-icon" aria-hidden="true">${c.icon}</span>
           <span class="cmd-item-name">${c.name}</span>
           <span class="cmd-item-desc">${c.desc}</span>
         </div>`
       ).join('');
+      if (filtered.length) cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-0');
+      else cmdInput.removeAttribute('aria-activedescendant');
     }
     renderCmd('');
 
+    function setSel(n, items) {
+      items[selIdx]?.classList.remove('sel'); items[selIdx]?.setAttribute('aria-selected', 'false');
+      selIdx = n;
+      items[n]?.classList.add('sel'); items[n]?.setAttribute('aria-selected', 'true');
+      items[n]?.scrollIntoView({ block: 'nearest' });
+      cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-' + n);
+    }
+    cmdResults.addEventListener('click', e => { const it = e.target.closest('.cmd-item'); if (it) runCmd(+it.dataset.i); });
     cmdInput.addEventListener('input', () => renderCmd(cmdInput.value.toLowerCase()));
     cmdInput.addEventListener('keydown', e => {
       const items = cmdResults.querySelectorAll('.cmd-item');
-      if (e.key === 'ArrowDown') { items[selIdx]?.classList.remove('sel'); selIdx = Math.min(selIdx+1, items.length-1); items[selIdx]?.classList.add('sel'); items[selIdx]?.scrollIntoView({block:'nearest'}); e.preventDefault(); }
-      else if (e.key === 'ArrowUp') { items[selIdx]?.classList.remove('sel'); selIdx = Math.max(selIdx-1, 0); items[selIdx]?.classList.add('sel'); items[selIdx]?.scrollIntoView({block:'nearest'}); e.preventDefault(); }
-      else if (e.key === 'Enter' && filtered[selIdx]) { filtered[selIdx].action(); closeCmd(); }
+      if (e.key === 'ArrowDown') { setSel(Math.min(selIdx + 1, items.length - 1), items); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { setSel(Math.max(selIdx - 1, 0), items); e.preventDefault(); }
+      else if (e.key === 'Enter' && filtered[selIdx]) runCmd(selIdx);
     });
 
-    function runCmd(i) { filtered[i]?.action(); closeCmd(); }
-    function openCmd()  { cmdOverlay.classList.add('open'); cmdInput.value=''; renderCmd(''); setTimeout(() => cmdInput.focus(), 40); }
-    function closeCmd() { cmdOverlay.classList.remove('open'); }
+    let lastFocus = null;
+    function runCmd(i) { const c = filtered[i]; closeCmd(); c?.action(); }
+    function openCmd() {
+      lastFocus = document.activeElement;
+      cmdOverlay.hidden = false; cmdOverlay.classList.add('open');
+      cmdInput.value = ''; renderCmd(''); cmdInput.focus();
+    }
+    function closeCmd() {
+      if (cmdOverlay.hidden) return;
+      cmdOverlay.classList.remove('open'); cmdOverlay.hidden = true;
+      lastFocus?.focus();
+    }
 
     document.getElementById('cmdBtn').addEventListener('click', openCmd);
+    if (/Mac|iP(hone|ad)/.test(navigator.platform)) document.querySelector('#cmdBtn kbd').textContent = '⌘ K';
     cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) closeCmd(); });
+    cmdOverlay.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); cmdInput.focus(); } });
     document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); cmdOverlay.classList.contains('open') ? closeCmd() : openCmd(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdOverlay.hidden ? openCmd() : closeCmd(); }
       if (e.key === 'Escape') closeCmd();
     });
 
@@ -1325,6 +1468,7 @@
       } catch {
         btn.textContent = 'Error — intenta de nuevo';
         btn.style.cssText = 'border-color:var(--red);color:var(--red)';
+        note.textContent = 'No se pudo enviar. Escríbeme a salvagarciaolmedo@gmail.com'; note.style.color = 'var(--red)';
         btn.disabled = false;
         setTimeout(() => { btn.textContent='Enviar mensaje →'; btn.style.cssText=''; }, 3000);
       }
@@ -1333,15 +1477,20 @@
     /* ===== KONAMI EASTER EGG ===== */
     const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
     let ki = 0;
+    const loadConfetti = () => window.confetti ? Promise.resolve() : new Promise((ok, ko) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+      s.onload = ok; s.onerror = ko; document.head.append(s);
+    });
     document.addEventListener('keydown', e => {
       ki = (e.key === seq[ki]) ? ki + 1 : 0;
       if (ki === seq.length) {
         ki = 0;
-        if (typeof confetti !== 'undefined') {
+        loadConfetti().then(() => {
           confetti({ particleCount:200, spread:100, origin:{y:0.6}, colors:['#00d9ff','#9b7cff','#ffb547','#3ddc84'] });
           setTimeout(() => confetti({ particleCount:100, angle:60, spread:55, origin:{x:0} }), 200);
           setTimeout(() => confetti({ particleCount:100, angle:120, spread:55, origin:{x:1} }), 400);
-        }
+        }).catch(() => {});
       }
     });
   </script>
